@@ -23,6 +23,11 @@ Tabela: testovi, kvalitet koda, bezbednost, vreme, razumevanje.
 ## Zaključak
 
 ## Preduslovi i troškovi
+- Alat: Google Antigravity IDE (`Antigravity Starter Quota` — free plan)
+- Model: Gemini 4 Hydrogen
+- Hardver i okruženje: .NET 10.0.403 SDK, Node.js v22.15.0 / React, 
+- Procenjeni troškovi: 0 USD 
+- Datum provere uslova: 2026-12-07
 ## Ograničenja
 ## Upotreba AI-ja
 

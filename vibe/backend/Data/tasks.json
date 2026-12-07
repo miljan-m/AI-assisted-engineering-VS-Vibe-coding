@@ -1,0 +1,72 @@
+[
+  {
+    "id": "bf92bd90-1634-4cc4-a69b-fb635ecee9b3",
+    "title": "Podesi backend API u .NET 10",
+    "description": "Minimal API sa CRUD operacijama i \u010Duvanjem u JSON fajlu.",
+    "isCompleted": true,
+    "priority": "High",
+    "dueDate": "2026-12-07",
+    "createdAt": "2026-12-07T19:08:40.0756379Z",
+    "updatedAt": "2026-12-07T20:08:40.0756379Z"
+  },
+  {
+    "id": "33a5dd38-795b-4b92-a312-d131136e2dba",
+    "title": "Napravi React korisni\u010Dki interfejs",
+    "description": "Dodavanje, izmena, filtriranje i brisanje zadataka.",
+    "isCompleted": false,
+    "priority": "High",
+    "dueDate": "2026-12-08",
+    "createdAt": "2026-12-07T20:08:40.0756379Z",
+    "updatedAt": "2026-12-07T20:08:40.0756379Z"
+  },
+  {
+    "id": "96cbad32-5bfb-45b0-846e-15adaae71f79",
+    "title": "Testiraj sve funkcionalnosti aplikacije",
+    "description": "Proveri kreiranje, pretragu i promenu statusa zadataka.",
+    "isCompleted": false,
+    "priority": "Medium",
+    "dueDate": "2026-12-10",
+    "createdAt": "2026-12-07T21:08:40.0756379Z",
+    "updatedAt": "2026-12-07T21:08:40.0756379Z"
+  },
+  {
+    "id": "3bc91dad-1e03-47c6-8e96-ad0b57a57683",
+    "title": "Zavrsiti dokumentaciju",
+    "description": "Da li ovo radi?",
+    "isCompleted": false,
+    "priority": "High",
+    "dueDate": "2026-12-01",
+    "createdAt": "2026-12-07T21:32:23.769413Z",
+    "updatedAt": "2026-12-07T21:32:23.769413Z"
+  },
+  {
+    "id": "df7ddecd-0deb-44dc-adbe-7cd254cbf52c",
+    "title": "Test zadatak",
+    "description": null,
+    "isCompleted": false,
+    "priority": "Medium",
+    "dueDate": null,
+    "createdAt": "2026-12-07T21:33:01.2641083Z",
+    "updatedAt": "2026-12-07T21:33:30.1764182Z"
+  },
+  {
+    "id": "48f6dd12-c219-4143-8715-6ebb6120a138",
+    "title": "a",
+    "description": null,
+    "isCompleted": false,
+    "priority": "Medium",
+    "dueDate": null,
+    "createdAt": "2026-12-07T23:10:44.6625989Z",
+    "updatedAt": "2026-12-07T23:10:44.6625989Z"
+  },
+  {
+    "id": "9eab31ca-fdb6-4608-960e-5f579b10f9ff",
+    "title": "a",
+    "description": null,
+    "isCompleted": false,
+    "priority": "Medium",
+    "dueDate": null,
+    "createdAt": "2026-12-07T23:10:50.8654413Z",
+    "updatedAt": "2026-12-07T23:10:50.8654413Z"
+  }
+]
