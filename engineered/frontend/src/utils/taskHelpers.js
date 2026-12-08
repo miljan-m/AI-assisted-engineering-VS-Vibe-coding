@@ -6,6 +6,36 @@ export function formatTodayDdMmYyyy() {
   return `${dd}-${mm}-${yyyy}`;
 }
 
+export function formatTodayIso() {
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, '0');
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const yyyy = String(now.getFullYear());
+  return `${yyyy}-${mm}-${dd}`;
+}
+
+export function isoToDdMmYyyy(isoValue) {
+  if (typeof isoValue !== 'string') {
+    return '';
+  }
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoValue.trim());
+  if (!match) {
+    return '';
+  }
+  return `${match[3]}-${match[2]}-${match[1]}`;
+}
+
+export function ddMmYyyyToIso(ddMmYyyy) {
+  const parsed = parseDdMmYyyy(ddMmYyyy);
+  if (!parsed) {
+    return '';
+  }
+  const dd = String(parsed.getDate()).padStart(2, '0');
+  const mm = String(parsed.getMonth() + 1).padStart(2, '0');
+  const yyyy = String(parsed.getFullYear());
+  return `${yyyy}-${mm}-${dd}`;
+}
+
 export function parseDdMmYyyy(value) {
   if (typeof value !== 'string') {
     return null;
@@ -101,7 +131,7 @@ export function validateEditTaskForm({ title, description, priority }) {
 }
 
 export const PRIORITY_LABELS = {
-  low: 'Nizak (low)',
-  medium: 'Srednji (medium)',
-  high: 'Visok (high)',
+  low: 'Nizak',
+  medium: 'Srednji',
+  high: 'Visok',
 };

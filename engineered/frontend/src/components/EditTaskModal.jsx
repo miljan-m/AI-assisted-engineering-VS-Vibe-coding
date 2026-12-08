@@ -108,9 +108,9 @@ export function EditTaskModal({ task, isSaving, onSave, onClose }) {
                 value={priority}
                 onChange={(e) => setPriority(e.target.value)}
               >
-                <option value="low">Nizak (low)</option>
-                <option value="medium">Srednji (medium)</option>
-                <option value="high">Visok (high)</option>
+                <option value="low">Nizak</option>
+                <option value="medium">Srednji</option>
+                <option value="high">Visok</option>
               </select>
               {fieldErrors.priority && <p className="field-error">{fieldErrors.priority}</p>}
             </div>

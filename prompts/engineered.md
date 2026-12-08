@@ -7,7 +7,7 @@
 - **Datum:** 2026-12-08
 - **Vreme početka:** 19:58
 - **Vreme završetka:** 20:04
-- **Ukupan broj promptova:** 2
+- **Ukupan broj promptova:** 3
 - **Korišćen `spec/spec.md`:** Da
 
 ## Korišćeni promptovi
@@ -75,7 +75,21 @@
     4.Sortiranje je navedeno u obliku Rastuće(asc) i Opadajuće(desc). Dovoljno je bilo koristiti samo Rastuće tj. Opadajuće s obzirom da je cela stranica na srpskom jeziku.
 
 ### Naknadni promptovi (dorade / ispravke rubnih slučajeva)
-- [Ako bude potrebe za dodatnim promptovima nakon pregleda koda ili testiranja.]
+> 1. U `engineered/frontend` izmeni polje za unos datuma roka (u formi za dodavanje zadatka i/ili filteru po datumu) tako da korisnik može da izabere datum preko kalendara (date picker), ali da se datum prikazuje i backend-u šalje u formatu `DD-MM-GGGG` (`dd-MM-yyyy`). Zadrži svu postojeću validaciju (npr. datum ne sme biti pre današnjeg pri dodavanju zadatka, jasne poruke o grešci, popup obaveštenja pri uspešnom dodavanju/brisanju) i zadrži CSS u odvojenim fajlovima. Ne menjaj `vibe/`, `spec/` i `tests/`.
+> 2.  U `engineered/frontend` napravi sledeće UX i jezičke dorade bez promene API ugovora sa backend-om (`spec/spec.md`) i bez diranja foldera `vibe/`, `spec/` i `tests/`:
+> Izbor datuma isključivo preko kalendara (bez ručnog kucanja):
+    >  - U formi za dodavanje novog zadatka i u filteru po roku (`dueDate`) onemogući ručni unos teksta u polje za datum (koristi `readOnly` input ili klikabilno polje koje direktno otvara skriveni `<input type="date" />` preko `.showPicker()`, uz dugme za brisanje filtera datuma ako je izabran).
+    > - Korisnik mora moći da izabere datum isključivo klikom na kalendar, dok se izabrani datum i dalje prikazuje korisniku u formatu `DD-MM-GGGG` i šalje backend API-ju u formatu `DD-MM-GGGG`.
+> Prikaz prioriteta isključivo na srpskom jeziku:
+    >- Ukloni engleske nazive iz UI-ja (umesto `Nizak (low)`, `Srednji (medium)`, `Visok (high)` prikazuj isključivo: `Nizak`, `Srednji`, `Visok` — i u padajućim menijima i na karticama/listi zadataka).
+   >- U pozadini (u stanju/API sloju) vrednosti se i dalje mapiraju i šalju backend-u kao `"low"`, `"medium"` i `"high"`.
+>Prikaz sortiranja isključivo na srpskom jeziku:
+    >  - U padajućem meniju za sortiranje po roku ukloni `(asc)` i `(desc)` i prikaži isključivo: `Rastuće` i `Opadajuće`.
+    > - U pozadini vrednosti se i dalje mapiraju i šalju backend API-ju kao query parametar `sort=asc` i `sort=desc`.
+>Održavanje stilova i provera:
+    >  - Zadrži sav CSS u odvojenim `.css` fajlovima od komponenti i proveri da `npm run build` prolazi bez grešaka.
+
+
 
 ## Zapažanja u odnosu na `spec.md`
 - **Build / pokretanje:** Aplikacija radi iz prvog pokušaja

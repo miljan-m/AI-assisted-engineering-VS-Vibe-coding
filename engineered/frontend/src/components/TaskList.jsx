@@ -1,3 +1,4 @@
+import { PRIORITY_LABELS } from '../utils/taskHelpers';
 import './TaskList.css';
 
 export function TaskList({
@@ -45,7 +46,7 @@ export function TaskList({
                 </h3>
                 <div className="task-card-meta">
                   <span className={`task-badge task-badge--${task.priority}`}>
-                    {task.priority}
+                    {PRIORITY_LABELS[task.priority] || task.priority}
                   </span>
                   <span className={`task-badge ${task.done ? 'task-badge--done' : 'task-badge--pending'}`}>
                     {task.done ? 'Završen' : 'Nezavršen'}

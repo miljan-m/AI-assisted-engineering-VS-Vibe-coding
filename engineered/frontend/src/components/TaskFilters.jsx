@@ -1,4 +1,5 @@
 import { parseDdMmYyyy } from '../utils/taskHelpers';
+import { DatePickerField } from './DatePickerField';
 import './TaskFilters.css';
 
 export function TaskFilters({
@@ -36,13 +37,13 @@ export function TaskFilters({
             Filter po roku (DD-MM-GGGG)
           </label>
           <div className="filter-date-row">
-            <input
+            <DatePickerField
               id="filter-due-date"
-              type="text"
-              className={`filter-input ${isDateInvalid ? 'filter-input--invalid' : ''}`}
               value={dueDateFilter}
-              onChange={(e) => onDueDateFilterChange(e.target.value)}
+              onChange={onDueDateFilterChange}
               placeholder="npr. 15-12-2026"
+              isInvalid={isDateInvalid}
+              ariaLabel="Izaberi datum za filtriranje iz kalendara"
             />
             {dueDateFilter && (
               <button
@@ -71,8 +72,8 @@ export function TaskFilters({
             value={sortOrder}
             onChange={(e) => onSortOrderChange(e.target.value)}
           >
-            <option value="asc">Rastuće (asc)</option>
-            <option value="desc">Opadajuće (desc)</option>
+            <option value="asc">Rastuće</option>
+            <option value="desc">Opadajuće</option>
           </select>
         </div>
       </div>

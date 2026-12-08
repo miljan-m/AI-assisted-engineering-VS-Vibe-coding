@@ -1,5 +1,10 @@
 import { useState } from 'react';
-import { formatTodayDdMmYyyy, validateCreateTaskForm } from '../utils/taskHelpers';
+import {
+  formatTodayDdMmYyyy,
+  formatTodayIso,
+  validateCreateTaskForm,
+} from '../utils/taskHelpers';
+import { DatePickerField } from './DatePickerField';
 import './TaskForm.css';
 
 export function TaskForm({ onCreateTask, isSubmitting }) {
@@ -84,13 +89,13 @@ export function TaskForm({ onCreateTask, isSubmitting }) {
             <label className="form-label" htmlFor="create-due-date">
               Rok (DD-MM-GGGG) *
             </label>
-            <input
+            <DatePickerField
               id="create-due-date"
-              type="text"
-              className={`form-input ${fieldErrors.dueDate ? 'form-input--invalid' : ''}`}
               value={dueDate}
-              onChange={(e) => setDueDate(e.target.value)}
-              placeholder="DD-MM-GGGG"
+              onChange={setDueDate}
+              minIso={formatTodayIso()}
+              isInvalid={Boolean(fieldErrors.dueDate)}
+              ariaLabel="Izaberi rok zadatka iz kalendara"
             />
             {fieldErrors.dueDate && <p className="field-error">{fieldErrors.dueDate}</p>}
           </div>
@@ -105,9 +110,9 @@ export function TaskForm({ onCreateTask, isSubmitting }) {
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
             >
-              <option value="low">Nizak (low)</option>
-              <option value="medium">Srednji (medium)</option>
-              <option value="high">Visok (high)</option>
+              <option value="low">Nizak</option>
+              <option value="medium">Srednji</option>
+              <option value="high">Visok</option>
             </select>
             {fieldErrors.priority && <p className="field-error">{fieldErrors.priority}</p>}
           </div>
