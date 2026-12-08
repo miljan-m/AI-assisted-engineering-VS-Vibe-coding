@@ -1,4 +1,4 @@
-# Vibe coding — log promptova i zapažanja (Verzija A)
+# Vibe coding — log promptova i zapažanja
 
 ## Osnovni podaci
 - **Ciljni folder:** `vibe/`

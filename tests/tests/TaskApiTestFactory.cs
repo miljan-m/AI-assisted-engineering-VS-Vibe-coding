@@ -7,23 +7,20 @@ namespace TaskTracker.Tests;
 
 public sealed class TaskApiTestFixture : IAsyncLifetime
 {
-    // TODO: Kada kreiraš engineered backend projekat, dodaj <ProjectReference> u TaskTracker.Tests.csproj
-    // i zameni ovaj placeholder HttpClient sa WebApplicationFactory<Program>().CreateClient()
+    private WebApplicationFactory<Program> _factory = null!;
     public HttpClient Client { get; private set; } = null!;
 
     public Task InitializeAsync()
     {
-        Client = new HttpClient
-        {
-            BaseAddress = new Uri("http://localhost:5000")
-        };
+        _factory = new WebApplicationFactory<Program>();
+        Client = _factory.CreateClient();
         return Task.CompletedTask;
     }
 
-    public Task DisposeAsync()
+    public async Task DisposeAsync()
     {
         Client.Dispose();
-        return Task.CompletedTask;
+        await _factory.DisposeAsync();
     }
 }
 
