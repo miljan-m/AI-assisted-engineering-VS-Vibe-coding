@@ -68,5 +68,15 @@
     "dueDate": null,
     "createdAt": "2026-12-07T23:10:50.8654413Z",
     "updatedAt": "2026-12-07T23:10:50.8654413Z"
+  },
+  {
+    "id": "6158af4d-37c2-4fdb-8908-438fe3f3977c",
+    "title": "Datum-d3426ad39ccd4aff974b979d24d01c4b",
+    "description": null,
+    "isCompleted": false,
+    "priority": "Medium",
+    "dueDate": "2026-12-10",
+    "createdAt": "2026-12-08T18:33:09.2807913Z",
+    "updatedAt": "2026-12-08T18:33:09.2807913Z"
   }
 ]
