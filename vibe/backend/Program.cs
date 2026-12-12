@@ -36,6 +36,7 @@ tasks.MapGet("/{id:guid}", (TaskStore store, Guid id) =>
 
 tasks.MapPost("/", (TaskStore store, CreateTaskRequest request) =>
 {
+    
     if (string.IsNullOrWhiteSpace(request.Title))
     {
         return Results.BadRequest(new { message = "Naziv zadatka je obavezan." });
@@ -45,7 +46,6 @@ tasks.MapPost("/", (TaskStore store, CreateTaskRequest request) =>
     {
         return Results.BadRequest(new { message = "Naziv zadatka može imati najviše 120 karaktera." });
     }
-
     var created = store.Create(request);
     return Results.Created($"/api/tasks/{created.Id}", created);
 });

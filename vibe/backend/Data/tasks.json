@@ -50,33 +50,23 @@
     "updatedAt": "2026-12-07T21:33:30.1764182Z"
   },
   {
-    "id": "48f6dd12-c219-4143-8715-6ebb6120a138",
+    "id": "968e8fbc-0b27-46bd-94bc-651cc8aefc60",
     "title": "a",
-    "description": null,
+    "description": "asd",
     "isCompleted": false,
     "priority": "Medium",
-    "dueDate": null,
-    "createdAt": "2026-12-07T23:10:44.6625989Z",
-    "updatedAt": "2026-12-07T23:10:44.6625989Z"
+    "dueDate": "2026-12-08",
+    "createdAt": "2026-12-11T16:29:50.0461038Z",
+    "updatedAt": "2026-12-11T16:34:16.6191312Z"
   },
   {
-    "id": "9eab31ca-fdb6-4608-960e-5f579b10f9ff",
-    "title": "a",
-    "description": null,
-    "isCompleted": false,
-    "priority": "Medium",
+    "id": "62c565fe-bf60-4baa-9af0-19d4398901f2",
+    "title": "New",
+    "description": "Novi opis",
+    "isCompleted": true,
+    "priority": "High",
     "dueDate": null,
-    "createdAt": "2026-12-07T23:10:50.8654413Z",
-    "updatedAt": "2026-12-07T23:10:50.8654413Z"
-  },
-  {
-    "id": "6158af4d-37c2-4fdb-8908-438fe3f3977c",
-    "title": "Datum-d3426ad39ccd4aff974b979d24d01c4b",
-    "description": null,
-    "isCompleted": false,
-    "priority": "Medium",
-    "dueDate": "2026-12-10",
-    "createdAt": "2026-12-08T18:33:09.2807913Z",
-    "updatedAt": "2026-12-08T18:33:09.2807913Z"
+    "createdAt": "2026-12-11T16:33:36.099158Z",
+    "updatedAt": "2026-12-11T17:21:47.8569639Z"
   }
 ]

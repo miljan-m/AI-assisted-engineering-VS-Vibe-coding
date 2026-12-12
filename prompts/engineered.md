@@ -69,10 +69,10 @@
 
 **Rezultat rada i reakcija:**
 - Frontend uspešno generisan, radi tačno po specifikaciji, ali ima par malih propusta:
-    1.Datum se unosi kao string, očekivalo se unošenje preko kalendara
-    2.Filter po roku se takođe unosi kao string
-    3.Prioritet je dat u formatu Prioritet(SRB)/Priority(ENG) čak iako se u specs.md nigde ne zahteva upotreba oba jezika. Vizuelno odaje loš utisak.
-    4.Sortiranje je navedeno u obliku Rastuće(asc) i Opadajuće(desc). Dovoljno je bilo koristiti samo Rastuće tj. Opadajuće s obzirom da je cela stranica na srpskom jeziku.
+    1. Datum se unosi kao string, očekivalo se unošenje preko kalendara
+    2. Filter po roku se takođe unosi kao string
+    3. Prioritet je dat u formatu Prioritet(SRB)/Priority(ENG) čak iako se u specs.md nigde ne zahteva upotreba oba jezika. Vizuelno odaje loš utisak.
+    4. Sortiranje je navedeno u obliku Rastuće(asc) i Opadajuće(desc). Dovoljno je bilo koristiti samo Rastuće tj. Opadajuće s obzirom da je cela stranica na srpskom jeziku.
 
 ### Naknadni promptovi (dorade / ispravke rubnih slučajeva)
 > 1. U `engineered/frontend` izmeni polje za unos datuma roka (u formi za dodavanje zadatka i/ili filteru po datumu) tako da korisnik može da izabere datum preko kalendara (date picker), ali da se datum prikazuje i backend-u šalje u formatu `DD-MM-GGGG` (`dd-MM-yyyy`). Zadrži svu postojeću validaciju (npr. datum ne sme biti pre današnjeg pri dodavanju zadatka, jasne poruke o grešci, popup obaveštenja pri uspešnom dodavanju/brisanju) i zadrži CSS u odvojenim fajlovima. Ne menjaj `vibe/`, `spec/` i `tests/`.
@@ -93,6 +93,6 @@
 
 ## Zapažanja u odnosu na `spec.md`
 - **Build / pokretanje:** Aplikacija radi iz prvog pokušaja
-- **Validacije i status kodovi:** Validacija i status kodovi ispravni.
+- **Validacije i status kodovi:** Validacija i status kodovi ispravni i u skladu sa specs.
 - **Rezultat `xUnit` testova:** 21/21
 - **Razumevanje i struktura koda:** Struktura gotovo identična kao i kod vibe koda, iako je promp poslat u drugom četu. Kod jednostavan, ali dosta veći u odnosu na vibe.
