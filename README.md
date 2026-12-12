@@ -40,35 +40,107 @@ Cilj ovog projekta je da kroz praktičan eksperiment pokaže gde *vibe coding* d
 Specifikacija u `spec/spec.md` definiše domenski model zadatka (`id`, `title`, `description`, `dueDate`, `priority`, `done`), CRUD i filter/sort rute (`POST /api/tasks`, `GET /api/tasks`, `GET /api/tasks/{id}`, `PATCH /api/tasks/{id}`, `DELETE /api/tasks/{id}`), čuvanje isključivo u memoriji servera (bez baze podataka i fajlova, uz gubitak podataka pri restartu i bezbednost pri istovremenim zahtevima), kao i šta je van obima (prijava korisnika, logovanje, notifikacije).
  
  
-### Verzija A: vibe coding (`vibe/`)
+## Verzija A: vibe coding (`vibe/`)
  
-Verzija A je napravljena jednim promptom (`2026-12-07`, `21:53–21:59`), bez oslanjanja na `spec/spec.md`, uz prihvatanje predloženih izmena bez čitanja koda i bez ručnog refaktorisanja. Generisano je 15 fajlova: u backend-u `TaskItem.cs`, `Program.cs`, `TaskStore.cs` (sa `Data/tasks.json` i početnim primerima), `launchSettings.json` (podešen na `http://localhost:5000`) i `TaskTrackerApi.csproj` (`net10.0`) uz CORS za `http://localhost:5173`, a u frontend-u `package.json`, `vite.config.js` (proxy za `/api` ka `http://localhost:5000`), `tasksApi.js`, `App.jsx`, `TaskForm.jsx`, `TaskItem.jsx` i `index.css`.
+Verzija A je napravljena jednim promptom (`07-12-2026`, `21:53–21:59`), bez oslanjanja na `spec/spec.md`, uz prihvatanje predloženih izmena bez čitanja koda i bez ručnog refaktorisanja. Generisano je 15 fajlova: u backend-u `TaskItem.cs`, `Program.cs`, `TaskStore.cs` (sa `Data/tasks.json` i početnim primerima), `launchSettings.json` (podešen na `http://localhost:5000`) i `TaskTrackerApi.csproj` (`net10.0`) uz CORS za `http://localhost:5173`, a u frontend-u `package.json`, `vite.config.js` (proxy za `/api` ka `http://localhost:5000`), `tasksApi.js`, `App.jsx`, `TaskForm.jsx`, `TaskItem.jsx` i `index.css`.
  
-Aplikacija se gradi i pokreće iz prvog pokušaja (`dotnet build` bez upozorenja i grešaka, `npm install` i `npm run build` prolaze; backend na `http://localhost:5000`, frontend na `http://localhost:5173`) i kod je na prvi pogled jednostavan i lako razumljiv, ali model uvodi sopstvene rute i parametre (`GET /api/health`, `GET /api/tasks` sa `status`, `priority`, `search`, `PUT /api/tasks/{id}`, `PATCH /api/tasks/{id}/toggle`) i odstupa od ugovora u `spec/spec.md` i testovima.
+Aplikacija se gradi i pokreće iz prvog pokušaja (`dotnet build` bez upozorenja i grešaka, `npm install` i `npm run build` prolaze; backend na `http://localhost:5000`, frontend na `http://localhost:5173`). Kod je na prvi pogled jednostavan i lako razumljiv, ali model uvodi sopstvene rute i parametre (`GET /api/health`, `GET /api/tasks` sa `status`, `priority`, `search`, `PUT /api/tasks/{id}`, `PATCH /api/tasks/{id}/toggle`) i odstupa od ugovora u `spec/spec.md` i testovima.
  
+#### Prompt:
+> Napravi u folderu `vibe` jednostavnu full-stack web aplikaciju za praćenje zadataka: backend u .NET 10 Minimal API i frontend u React-u sa JavaScript-om.
+
 ![VIBE — Generisanje i struktura fajlova](<docs/Screenshot 2026-12-07 220557.png>)
 
 ![VIBE — Generisani interfejs](<docs/Screenshot 2026-12-10 172117.png>)
 
  
  
-### Verzija B: inženjerski pristup (`engineered/`)
+## Verzija B: inženjerski pristup (`engineered/`)
  
-Verzija B je razvijana `2026-12-08` na osnovu `spec/spec.md`:
+Verzija B je razvijana `08-12-2026` na osnovu `spec/spec.md`:
  
-1. **Backend (`engineered/backend`) i `xUnit` testovi (`tests/`):** inicijalna backend faza trajala je `19:58–20:04`. Implementiran je `.NET 10` (`net10.0`) Minimal API projekat `TaskTrackerApi` podeljen na jasne celine (`TaskModels.cs` sa `TaskDto`, `TaskEntity`, `CreateTaskCommand` i `PatchTaskCommand`, `TaskValidation.cs`, `InMemoryTaskStore.cs` zasnovan na `System.Threading.Lock` i `Program.cs`). Obezbeđeni su sekvencijalni pozitivni `id`, validacije (`title` 1–100 znakova posle `Trim()` i jedinstvenost case-insensitive, `description` do 500 znakova / `null` za prazan string, strogi `DD-MM-GGGG` datum i zabrana prošlih datuma pri `POST`, normalizacija prioriteta `low`/`medium`/`high`, atomičan `PATCH`), JSON format grešaka (`400`/`404`), CORS politika (`FrontendDev` za `http://localhost:5173` i `http://127.0.0.1:5173`) i `public partial class Program { }` za `WebApplicationFactory<Program>`. Testni projekat (`CreateAndValidationTests.cs`, `QueryPatchDeleteTests.cs`, `TaskApiTestFactory.cs`, `TaskContractModels.cs`, `TaskTracker.Tests.csproj`) povezan je preko `<ProjectReference>` na `TaskTrackerApi.csproj` i koristi `TaskApiTestFixture` sa `WebApplicationFactory<Program>().CreateClient()` — rezultat izvršavanja je **21 / 21** prošlih testova (0 padova, 0 preskočenih).
+1. **Backend (`engineered/backend`) i `xUnit` testovi (`tests/`):** inicijalna backend faza trajala je `19:58–20:04`. Implementiran je `.NET 10` (`net10.0`) Minimal API projekat `TaskTrackerApi` podeljen na jasne celine (`TaskModels.cs` sa `TaskDto`, `TaskEntity`, `CreateTaskCommand` i `PatchTaskCommand`, `TaskValidation.cs`, `InMemoryTaskStore.cs` zasnovan na `System.Threading.Lock` i `Program.cs`). Obezbeđeni su sekvencijalni pozitivni `id`, validacije (`title` 1–100 znakova posle `Trim()` i jedinstvenost case-insensitive, `description` do 500 znakova / `null` za prazan string, strogi `DD-MM-GGGG` datum i zabrana prošlih datuma pri `POST`, normalizacija prioriteta `low`/`medium`/`high`, atomičan `PATCH`), JSON format grešaka (`400`/`404`), CORS politika (`FrontendDev` za `http://localhost:5173` i `http://127.0.0.1:5173`) i `public partial class Program { }` za `WebApplicationFactory<Program>`. Testni projekat (`CreateAndValidationTests.cs`, `QueryPatchDeleteTests.cs`, `TaskApiTestFactory.cs`, `TaskContractModels.cs`, `TaskTracker.Tests.csproj`) povezan je preko `<ProjectReference>` na `TaskTrackerApi.csproj` i koristi `TaskApiTestFixture` sa `WebApplicationFactory<Program>().CreateClient()`. Rezultat izvršavanja je **21 / 21** prošlih testova (0 padova, 0 preskočenih).
 
-   ![ENGINEERED — Verifikacija 21/21 xUnit testova](<docs/Screenshot 2026-12-10 172823.png>)
+#### Prompt 1 (Backend — .NET 10 Minimal API + povezivanje sa `xUnit` testovima)
+> Pročitaj detaljno specifikaciju u `spec/spec.md` i implementiraj isključivo backend deo aplikacije unutar foldera `engineered/backend` (kreiraj folder i `.NET 10` projekat `TaskTrackerApi` ako ne postoje). Nemoj menjati ništa u folderima `vibe/` i `spec/`.
+>
+> Obavezni zahtevi za `engineered/backend` (strogo po `spec/spec.md`):
+> 1. Tehnologija i arhitektura:
+>    - `.NET 10` (`net10.0`), ASP.NET Core Minimal API, bez baze podataka i bez fajlova (isključivo u memoriji servera).
+>    - Thread-safe skladište podataka u memoriji (npr. `Lock` / `SemaphoreSlim` ili sinhronizovano stanje) koje garantuje bezbednost pri konkurentnim zahtevima i sekvencijalnu dodelu `id` (`int >= 1`).
+>    - Omogućen CORS za lokalni razvojni frontend port (npr. `http://localhost:5173` i `http://127.0.0.1:5173`).
+>    - Na dnu `Program.cs` dodaj `public partial class Program { }` kako bi `WebApplicationFactory<Program>` mogao da pokreće aplikaciju u integracionim testovima.
+>
+> 2. Model i validacija zadatka:
+>    - `id`: pozitivan ceo broj (`>= 1`), dodeljuje se sekvencijalno na serveru.
+>    - `title`: obavezan; nakon `Trim()` mora imati 1–100 znakova; jedinstven među postojećim zadacima (case-insensitive poređenje nakon `Trim()`).
+>    - `description`: opcion; najviše 500 znakova; prazan string `""` ili `null` čuva se i vraća kao `null`.
+>    - `dueDate`: obavezan; validan kalendarski datum u formatu `DD-MM-GGGG` (strogo `dd-MM-yyyy`, npr. `30-02-2026` ili `2026-12-10` moraju vratiti `400`); pri `POST /api/tasks` ne sme biti pre današnjeg datuma.
+>    - `priority`: `"low"`, `"medium"` ili `"high"`; prihvata velika i mala slova pri unosu (`"Low"`, `"HIGH"`, `"low"`), uvek čuva i vraća mala slova; podrazumevano `"medium"` ako je izostavljeno.
+>    - `done`: `bool`, podrazumevano `false` pri kreiranju.
+>
+> 3. Rute i ponašanje:
+>    - `POST /api/tasks`: vraća `201 Created` sa `Location` zaglavljem (`/api/tasks/{id}`) i napravljenim zadatkom; `400 Bad Request` za neispravne podatke ili dupliran naslov.
+>    - `GET /api/tasks`: podržava kombinovanje query parametara `done` (`true`/`false`), `dueDate` (`DD-MM-GGGG`) i `sort` (`asc`/`desc` po `dueDate`, podrazumevano `asc`, sekundarno po `id` rastuće); za bilo koju neispravnu vrednost query parametra vraća `400 Bad Request`.
+>    - `GET /api/tasks/{id}`: vraća `200 OK`; `400` ako `id <= 0` ili nije validan ceo broj; `404` ako zadatak ne postoji.
+>    - `PATCH /api/tasks/{id}`: prima bilo koju kombinaciju `title`, `description`, `priority`, `done`; izostavljena polja ostaju nepromenjena; `description: ""` ili `null` postavlja opis na `null`; atomično: prvo proverava postojanje zadatka (`404`), zatim validira sva poslata polja i jedinstvenost naslova — ako ijedno polje ne valja, vraća `400` i ne menja ništa.
+>    - `DELETE /api/tasks/{id}`: vraća `204 No Content`; `400` za neispravan `id`; `404` ako ne postoji.
+>    - Format grešaka: svaki `400` i `404` odgovor mora vratiti validan JSON objekat sa jasnom porukom o grešci (npr. `{ "error": "..." }`).
+>
+> 4. Povezivanje i verifikacija testovima:
+>    - U `tests/TaskTracker.Tests.csproj` dodaj `<ProjectReference Include="..\engineered\backend\TaskTrackerApi.csproj" />` i ažuriraj `tests/TaskApiTestFactory.cs` tako da koristi `WebApplicationFactory<Program>` umesto `localhost:5000`.
+>    - Pokreni `dotnet test` i proveri da svi testovi u `tests/` prolaze.
+
 
    ![ENGINEERED Verifikacija 21/21 xUnit testova](<docs/Screenshot 2026-12-08 200537.png>)
 
  
 2. **Frontend (`engineered/frontend`):** izrađen u React-u i JavaScript-u (Vite) sa stilovima u odvojenim `.css` fajlovima (`App.css`, `EditTaskModal.css`, `DatePickerField.css` itd.), prikazom liste i detalja zadatka, paginacijom, filterima (`done`, `dueDate`), sortiranjem (`asc`/`desc`), popup obaveštenjima pri uspešnom dodavanju/brisanju i jasnim porukama o grešci bez oslanjanja samo na `alert()`.
  
+ #### Prompt 2 (Frontend — React + JS, CSS u odvojenim fajlovima)
+> > Pročitaj detaljno specifikaciju u `spec/spec.md` i kod u `engineered/backend` (posebno portove u `Properties/launchSettings.json` i CORS podešavanja u `Program.cs`), i implementiraj isključivo frontend deo aplikacije unutar foldera `engineered/frontend` koristeći React i JavaScript. Nemoj menjati ništa u folderima `vibe/`, `spec/` i `tests/`.
+>
+> Obavezni zahtevi za `engineered/frontend` (strogo po `spec/spec.md`):
+> 1. Tehnologija i organizacija koda:
+>    - React + JavaScript (Vite projekat u `engineered/frontend`).
+>    - CSS mora biti u odvojenim `.css` fajlovima od komponenti (svaka komponenta ili celina ima svoj CSS fajl; bez inline stilova i bez sav CSS u jednom nepreglednom fajlu).
+>    - Povezivanje sa `engineered/backend` API-jem (`POST /api/tasks`, `GET /api/tasks`, `GET /api/tasks/{id}`, `PATCH /api/tasks/{id}`, `DELETE /api/tasks/{id}`) na ispravnom lokalnom portu backend-a (konfigurisano preko `.env` ili centralnog API modula), uz poštovanje `DD-MM-GGGG` formata datuma i prioriteta (`low`, `medium`, `high`).
+>
+> 2. Funkcionalnosti i UI:
+>    - Prikaz liste zadataka sa jasnim statusom (`done`), rokom (`dueDate` u formatu `DD-MM-GGGG`) i prioritetom (`priority`), kao i pregled detalja jednog zadatka (`GET /api/tasks/{id}`).
+>    - Paginacija liste zadataka: kontrole za prelazak između stranica (prethodna/sledeća/brojevi stranica), prikaz trenutne i ukupne stranice, kao i izbor veličine stranice (npr. 5, 10, 20).
+>    - Forma za dodavanje novog zadatka (sa jasnim unosom ili formatiranjem datuma u `DD-MM-GGGG`) i kontrole za izmenu postojećeg zadatka (`title`, `description`, `priority`), promenu statusa (`done`) i brisanje zadatka.
+>    - Kontrole za filtriranje (svi / završeni `done=true` / nezavršeni `done=false`, i filtriranje po tačnom datumu `dueDate` u formatu `DD-MM-GGGG`) i sortiranje po roku (`asc` / `desc`), povezane sa backend query parametrima.
+>
+> 3. Obaveštenja korisniku (UI feedback):
+>    - Pri uspešnom dodavanju ili brisanju zadatka korisnik obavezno dobija obaveštenje preko **popup prozora** (modal/toast/dialog obaveštenje u UI-ju koje se može zatvoriti ili automatski nestaje).
+>    - Pri grešci (npr. prazan ili predugačak naslov, dupliran naslov, neispravan datum ili datum pre današnjeg, greška sa API-ja) korisnik dobija jasnu poruku o grešci vezanu za formu/polje/akciju (bez „gutanja“ greške i bez oslanjanja samo na `alert()`).
+>
+> 4. Provera:
+>    - Proveri da li `npm run build` u `engineered/frontend` prolazi bez grešaka i uveri se da su URL backend-a i CORS na `engineered/backend` potpuno usklađeni.
+
+
+   ![ENGINEERED — Generisanje i struktura fajlova](<docs/Screenshot 2026-12-10 172823.png>)
+
    ![ENGINEERED — Početna verzija frontend interfejsa](<docs/Screenshot 2026-12-08 210822.png>)
  
 3. **Iterativne UX i jezičke dorade:** u naknadnim promptovima dodate su helper funkcije u `taskHelpers.js` (`formatTodayIso`, `isoToDdMmYyyy`, `ddMmYyyyToIso`) i komponenta `DatePickerField.jsx` (`DatePickerField.css`) za izbor datuma preko kalendara bez ručnog kucanja uz prikaz i slanje u `DD-MM-GGGG` formatu, dok su iz UI-ja uklonjeni engleski nazivi/sufiksi (`Nizak`, `Srednji`, `Visok` i `Rastuće`, `Opadajuće`) uz mapiranje na engleske API vrednosti u pozadini. Build u `engineered/frontend` verifikovan je bez grešaka (`npm run build` završen za `1.16s`, transformisano `48` modula).
  
+#### Naknadni promptovi (dorade / ispravke rubnih slučajeva)
+> 1. U `engineered/frontend` izmeni polje za unos datuma roka (u formi za dodavanje zadatka i/ili filteru po datumu) tako da korisnik može da izabere datum preko kalendara (date picker), ali da se datum prikazuje i backend-u šalje u formatu `DD-MM-GGGG` (`dd-MM-yyyy`). Zadrži svu postojeću validaciju (npr. datum ne sme biti pre današnjeg pri dodavanju zadatka, jasne poruke o grešci, popup obaveštenja pri uspešnom dodavanju/brisanju) i zadrži CSS u odvojenim fajlovima. Ne menjaj `vibe/`, `spec/` i `tests/`.
+> 2.  U `engineered/frontend` napravi sledeće UX i jezičke dorade bez promene API ugovora sa backend-om (`spec/spec.md`) i bez diranja foldera `vibe/`, `spec/` i `tests/`:
+> Izbor datuma isključivo preko kalendara (bez ručnog kucanja):
+    >  - U formi za dodavanje novog zadatka i u filteru po roku (`dueDate`) onemogući ručni unos teksta u polje za datum (koristi `readOnly` input ili klikabilno polje koje direktno otvara skriveni `<input type="date" />` preko `.showPicker()`, uz dugme za brisanje filtera datuma ako je izabran).
+    > - Korisnik mora moći da izabere datum isključivo klikom na kalendar, dok se izabrani datum i dalje prikazuje korisniku u formatu `DD-MM-GGGG` i šalje backend API-ju u formatu `DD-MM-GGGG`.
+> Prikaz prioriteta isključivo na srpskom jeziku:
+    >- Ukloni engleske nazive iz UI-ja (umesto `Nizak (low)`, `Srednji (medium)`, `Visok (high)` prikazuj isključivo: `Nizak`, `Srednji`, `Visok` — i u padajućim menijima i na karticama/listi zadataka).
+   >- U pozadini (u stanju/API sloju) vrednosti se i dalje mapiraju i šalju backend-u kao `"low"`, `"medium"` i `"high"`.
+>Prikaz sortiranja isključivo na srpskom jeziku:
+    >  - U padajućem meniju za sortiranje po roku ukloni `(asc)` i `(desc)` i prikaži isključivo: `Rastuće` i `Opadajuće`.
+    > - U pozadini vrednosti se i dalje mapiraju i šalju backend API-ju kao query parametar `sort=asc` i `sort=desc`.
+>Održavanje stilova i provera:
+    >  - Zadrži sav CSS u odvojenim `.css` fajlovima od komponenti i proveri da `npm run build` prolazi bez grešaka.
+
    ![ENGINEERED — Uvođenje DatePickerField komponente](<docs/Screenshot 2026-12-08 225650.png>)
  
    ![ENGINEERED — Završni prikaz kalendara i lokalizovanih kontrola](<docs/Screenshot 2026-12-08 234412.png>)
@@ -176,7 +248,7 @@ npm run dev
  
 *Vibe coding* je odličan kada je cilj da se za nekoliko minuta dobije polazni prototip i proveri ideja, ali bez eksplicitne specifikacije i testova model donosi sopstvene pretpostavke, što može dovesti do odstupanja od zahteva i ugovora.
  
-AI-asistirano inženjerstvo zahteva više pripreme i iterativne kontrole — pisanje specifikacije, oslanjanje na automatizovane testove (`21/21`) i ciljane dorade — ali zauzvrat daje pouzdaniji, usklađeniji i održiviji sistem.
+AI-asistirano inženjerstvo zahteva više pripreme i iterativne kontrole tj. pisanje specifikacije, oslanjanje na automatizovane testove i ciljane dorade, ali zauzvrat daje pouzdaniji, usklađeniji i održiviji sistem.
  
 ---
  
